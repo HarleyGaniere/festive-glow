@@ -1,0 +1,17 @@
+{
+  "domain": "festive_glow",
+  "name": "Festive Glow",
+  "categories": [
+    "lighting"
+  ],
+  "codeowners": [
+    "@HarleyGaniere"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/HarleyGaniere/festive-glow",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/HarleyGaniere/festive-glow/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

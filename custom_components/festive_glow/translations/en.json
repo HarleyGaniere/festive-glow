@@ -1,0 +1,129 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Holiday Lights",
+        "description": "Name the group and pick its lights. Everything else can be set afterwards under Configure.",
+        "data": {
+          "name": "Name",
+          "lights": "Lights",
+          "start_mode": "Turn on"
+        },
+        "data_description": {
+          "name": "What these lights are, like Indoor Christmas Lights or Outdoor Christmas Lights.",
+          "lights": "Smart plugs, outlets, switches or smart lights. Plain lights on a smart plug work too.",
+          "start_mode": "When the lights come on each day. Wake-up alarms can turn them on earlier."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Festive Glow Settings",
+        "sections": {
+          "lights": {
+            "name": "Lights",
+            "data": {
+              "lights": "Lights",
+              "brightness": "Brightness",
+              "effect": "Effect"
+            },
+            "data_description": {
+              "brightness": "For smart lights that can dim. Plugs and switches just turn on.",
+              "effect": "For smart lights with effects, the effect's name as the light lists it, like Twinkle. Leave empty for none."
+            }
+          },
+          "turn_on": {
+            "name": "Turning On",
+            "data": {
+              "start_mode": "Turn on",
+              "start_time": "Time to turn on",
+              "sun_offset": "Minutes after sunset",
+              "wake_alarms": "Wake-up alarms"
+            },
+            "data_description": {
+              "start_time": "Used when Turn on is At a set time.",
+              "sun_offset": "Used when Turn on is At sunset. Negative turns them on before sunset.",
+              "wake_alarms": "Next alarm sensors from the Home Assistant app on your phones. When one rings, the lights come on, even before the time above."
+            }
+          },
+          "turn_off": {
+            "name": "Turning Off",
+            "data": {
+              "bed_time": "Bedtime",
+              "people": "People",
+              "off_at_sunrise": "Turn off at sunrise",
+              "wind_down": "Dim before bedtime",
+              "wind_down_brightness": "Brightness before bedtime"
+            },
+            "data_description": {
+              "bed_time": "The lights turn off at this time and stay off until they next turn on.",
+              "people": "When all of them are away, the lights turn off, and come back on when someone gets home if it isn't bedtime. Leave empty to skip this.",
+              "off_at_sunrise": "For outdoor lights that a wake-up alarm turned on in the dark.",
+              "wind_down": "Minutes before bedtime to dim smart lights. 0 doesn't dim."
+            }
+          },
+          "alarm": {
+            "name": "Security Alarm",
+            "data": {
+              "alarm_panels": "Alarm panels",
+              "alarm_minutes": "Stay on after the alarm"
+            },
+            "data_description": {
+              "alarm_panels": "While one of them is going off (triggered), the lights turn on at full brightness, whatever the time.",
+              "alarm_minutes": "Minutes to keep them on once the alarm stops. 0 goes straight back to the schedule."
+            }
+          },
+          "season": {
+            "name": "Season",
+            "data": {
+              "season_enabled": "Only during the season",
+              "season_start": "Season starts",
+              "season_end": "Season ends"
+            },
+            "data_description": {
+              "season_enabled": "Outside the season the lights are left alone, so the plug can be used for something else.",
+              "season_start": "Month-day, like 11-15 for November 15.",
+              "season_end": "Month-day, like 01-15 for January 15. The season can cross New Year."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "bad_season": "Season: {problem}"
+    }
+  },
+  "selector": {
+    "start_mode": {
+      "options": {
+        "time": "At a set time",
+        "sunset": "At sunset"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "turn_on": {
+        "name": "Turn on"
+      },
+      "turn_off": {
+        "name": "Turn off"
+      },
+      "resume": {
+        "name": "Back to schedule"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status"
+      }
+    },
+    "switch": {
+      "enabled": {
+        "name": "Automatic control"
+      }
+    }
+  }
+}
